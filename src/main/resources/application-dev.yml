@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pro_auth
+    username: postgres
+    password: root123
+
+  jpa:
+    hibernate:
+#      ddl-auto: update
+      ddl-auto: create
+
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+        default_batch_fetch_size: 50
+
+    open-in-view: false
+  flyway:  #For migration
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
+
+security:
+  policy:
+    password:
+      min-length: 12
+      require-upper: true
+      require-lower: true
+      require-digit: true
+      require-symbol: true
+      history-entries: 5
+      enable-pwned-check: false
+    lockout:
+      captcha-threshold: 5
+      lock-threshold: 10
+      first-lock-minutes: 60
+      second-lock-hours: 24
+      third-lock-days: 3
+    verification:
+      resend-cooldown-seconds: 60
+      daily-resend-limit: 5
+      otp-length: 6
+      email-token-length: 32
+      token-ttl-minutes: 30
